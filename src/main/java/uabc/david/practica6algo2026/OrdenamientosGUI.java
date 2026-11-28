@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import uabc.david.practica6algo2026.Controlador.ControladorOrdenamientos;
 import uabc.david.practica6algo2026.Modelo.LectorCSV;
 import uabc.david.practica6algo2026.Vista.VentanaGraficaTiempos;
 import uabc.david.practica6algo2026.Vista.VistaPrincipal;
@@ -22,6 +23,7 @@ public class OrdenamientosGUI extends Application {
         LectorCSV lector = new LectorCSV("/datos_musica.csv");
         VistaPrincipal vista = new VistaPrincipal();
         VentanaGraficaTiempos ventanaGrafica = new VentanaGraficaTiempos(escenario);
+        ControladorOrdenamientos controlador = new ControladorOrdenamientos(lector, vista, ventanaGrafica);
 
         escenario.setTitle("Ordenamientos");
         escenario.setScene(new Scene(vista.getRaiz(), 1400, 760));
@@ -29,5 +31,7 @@ public class OrdenamientosGUI extends Application {
         escenario.setMinHeight(640);
         escenario.setOnCloseRequest(evento -> Platform.exit());
         escenario.show();
+
+        controlador.iniciar();
     }
 }
